@@ -1,0 +1,495 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenHands Agent Server & Canvas API",
+    "version": "1.55.0",
+    "description": "OpenAPI schema verified against docs.openhands.dev for Agent Server, Sandbox V1, Settings, MCP, Skills, and Cloud API."
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HealthStatus" } } }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "operationId": "getReady",
+        "responses": {
+          "200": {
+            "description": "Ready",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HealthStatus" } } }
+          }
+        }
+      }
+    },
+    "/server_info": {
+      "get": {
+        "operationId": "getServerInfo",
+        "responses": {
+          "200": {
+            "description": "Server metadata",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ServerInfo" } } }
+          }
+        }
+      }
+    },
+    "/api/options/models": {
+      "get": {
+        "operationId": "getSupportedModels",
+        "responses": {
+          "200": {
+            "description": "Supported models",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ModelsResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/options/agents": {
+      "get": {
+        "operationId": "getSupportedAgents",
+        "responses": {
+          "200": {
+            "description": "Supported agents",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AgentsResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/settings": {
+      "get": {
+        "operationId": "getSettings",
+        "responses": {
+          "200": {
+            "description": "Current backend settings",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OpenHandsSettingsPayload" } } }
+          }
+        }
+      },
+      "post": {
+        "operationId": "saveSettings",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OpenHandsSettingsPayload" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved settings",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SettingsSaveResult" } } }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "patchSettings",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OpenHandsSettingsPayload" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Patched settings",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SettingsSaveResult" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/app-conversations": {
+      "get": {
+        "operationId": "listAppConversations",
+        "responses": {
+          "200": {
+            "description": "Conversation list",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AppConversationsList" } } }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createAppConversation",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateConversationRequest" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Created conversation",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AppConversationSummary" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/app-conversations/{conversation_id}/switch_profile": {
+      "post": {
+        "operationId": "switchConversationProfile",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SwitchProfileRequest" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Profile switched",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OkResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/app-conversations/{conversation_id}/mcp": {
+      "post": {
+        "operationId": "updateConversationMcp",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/McpServerConfig" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "MCP attached",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OkResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/app-conversations/{conversation_id}/files": {
+      "get": {
+        "operationId": "listConversationFiles",
+        "responses": {
+          "200": {
+            "description": "File list",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/WorkspaceFilesResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/app-conversations/{conversation_id}/file": {
+      "get": {
+        "operationId": "readConversationFile",
+        "responses": {
+          "200": {
+            "description": "File content",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/WorkspaceFileContent" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/app-conversations/{conversation_id}/git/changes": {
+      "get": {
+        "operationId": "getGitChanges",
+        "responses": {
+          "200": {
+            "description": "Git changes",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/GitChangesResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/app-conversations/{conversation_id}/git/diff": {
+      "get": {
+        "operationId": "getGitDiff",
+        "responses": {
+          "200": {
+            "description": "Git diff",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/GitDiffResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/conversations/{conversation_id}/condense": {
+      "post": {
+        "operationId": "condenseConversation",
+        "responses": {
+          "200": {
+            "description": "Condensed",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OkResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/conversations/{conversation_id}/confirmation": {
+      "post": {
+        "operationId": "respondConfirmation",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ConfirmationDecision" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Confirmation processed",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OkResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/keys": {
+      "get": {
+        "operationId": "listCloudKeys",
+        "responses": {
+          "200": {
+            "description": "Cloud API keys",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CloudKeysResponse" } } }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createCloudKey",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateCloudKeyRequest" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Created Cloud key",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CloudKeyCreated" } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthStatus": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": { "type": "string" },
+          "ok": { "type": "boolean" }
+        }
+      },
+      "ServerInfo": {
+        "type": "object",
+        "properties": {
+          "version": { "type": "string" },
+          "app_version": { "type": "string" },
+          "uptime_seconds": { "type": "number" },
+          "capabilities": {
+            "type": "object",
+            "properties": {
+              "model_router": { "type": "boolean" },
+              "acp_agents": { "type": "boolean" },
+              "plugins_marketplace": { "type": "boolean" },
+              "apps_beta": { "type": "boolean" },
+              "critic": { "type": "boolean" }
+            }
+          }
+        }
+      },
+      "ModelsResponse": {
+        "type": "object",
+        "required": ["models"],
+        "properties": {
+          "models": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "AgentsResponse": {
+        "type": "object",
+        "required": ["agents"],
+        "properties": {
+          "agents": { "type": "array", "items": { "type": "string" } },
+          "acp_agents": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "CondenserConfig": {
+        "type": "object",
+        "required": ["enabled", "max_size"],
+        "properties": {
+          "enabled": { "type": "boolean" },
+          "max_size": { "type": "integer" }
+        }
+      },
+      "OpenHandsSettingsPayload": {
+        "type": "object",
+        "properties": {
+          "llm_model": { "type": "string" },
+          "llm_base_url": { "type": "string" },
+          "agent": { "type": "string" },
+          "agent_kind": { "type": "string" },
+          "max_iterations": { "type": "integer" },
+          "enable_browsing": { "type": "boolean" },
+          "confirmation_mode": { "type": "boolean" },
+          "confirmation_policy": { "type": "string" },
+          "security_analyzer": { "type": "string" },
+          "enable_default_condenser": { "type": "boolean" },
+          "condenser": { "$ref": "#/components/schemas/CondenserConfig" },
+          "model_router": { "type": "string" },
+          "critic_enabled": { "type": "boolean" },
+          "critic_threshold": { "type": "number" },
+          "runtime": { "type": "string" },
+          "runtime_image": { "type": "string" },
+          "sandbox_timeout": { "type": "integer" },
+          "remote_runtime_resource_factor": { "type": "number" },
+          "language": { "type": "string" },
+          "enable_sound_notifications": { "type": "boolean" },
+          "user_consents_to_analytics": { "type": "boolean" },
+          "git_user_name": { "type": "string" },
+          "git_user_email": { "type": "string" },
+          "mcp_config": { "type": "object" }
+        }
+      },
+      "SettingsSaveResult": {
+        "type": "object",
+        "required": ["ok"],
+        "properties": {
+          "ok": { "type": "boolean" },
+          "message": { "type": "string" }
+        }
+      },
+      "CreateConversationRequest": {
+        "type": "object",
+        "properties": {
+          "selected_repository": { "type": "string" },
+          "selected_branch": { "type": "string" },
+          "agent": { "type": "string" },
+          "llm_profile_id": { "type": "string" },
+          "llm_model": { "type": "string" },
+          "confirmation_policy": { "type": "string" },
+          "initial_user_msg": { "type": "string" },
+          "attachments": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "AppConversationSummary": {
+        "type": "object",
+        "required": ["conversation_id", "title", "status"],
+        "properties": {
+          "conversation_id": { "type": "string" },
+          "title": { "type": "string" },
+          "status": { "type": "string" },
+          "selected_repository": { "type": "string" },
+          "selected_branch": { "type": "string" },
+          "created_at": { "type": "string" },
+          "last_updated_at": { "type": "string" }
+        }
+      },
+      "AppConversationsList": {
+        "type": "object",
+        "required": ["results"],
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/AppConversationSummary" }
+          }
+        }
+      },
+      "SwitchProfileRequest": {
+        "type": "object",
+        "required": ["profile_id"],
+        "properties": {
+          "profile_id": { "type": "string" },
+          "llm_model": { "type": "string" },
+          "llm_base_url": { "type": "string" }
+        }
+      },
+      "McpServerConfig": {
+        "type": "object",
+        "required": ["id", "name", "transport", "enabled"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "transport": { "type": "string", "enum": ["stdio", "sse", "http"] },
+          "command": { "type": "string" },
+          "args": { "type": "array", "items": { "type": "string" } },
+          "url": { "type": "string" },
+          "enabled": { "type": "boolean" },
+          "status": { "type": "string" },
+          "tools": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "WorkspaceFilesResponse": {
+        "type": "object",
+        "required": ["files"],
+        "properties": {
+          "files": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "WorkspaceFileContent": {
+        "type": "object",
+        "required": ["path", "content"],
+        "properties": {
+          "path": { "type": "string" },
+          "content": { "type": "string" }
+        }
+      },
+      "GitChangeItem": {
+        "type": "object",
+        "required": ["path", "status"],
+        "properties": {
+          "path": { "type": "string" },
+          "status": { "type": "string" }
+        }
+      },
+      "GitChangesResponse": {
+        "type": "object",
+        "required": ["changes"],
+        "properties": {
+          "changes": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/GitChangeItem" }
+          }
+        }
+      },
+      "GitDiffResponse": {
+        "type": "object",
+        "required": ["diff"],
+        "properties": {
+          "diff": { "type": "string" },
+          "path": { "type": "string" }
+        }
+      },
+      "ConfirmationDecision": {
+        "type": "object",
+        "required": ["accept"],
+        "properties": {
+          "accept": { "type": "boolean" },
+          "reason": { "type": "string" }
+        }
+      },
+      "CloudApiKeyItem": {
+        "type": "object",
+        "required": ["id", "name", "created_at"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "prefix": { "type": "string" },
+          "created_at": { "type": "string" }
+        }
+      },
+      "CloudKeysResponse": {
+        "type": "object",
+        "required": ["keys"],
+        "properties": {
+          "llm_key_prefix": { "type": "string" },
+          "keys": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/CloudApiKeyItem" }
+          }
+        }
+      },
+      "CreateCloudKeyRequest": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" }
+        }
+      },
+      "CloudKeyCreated": {
+        "type": "object",
+        "required": ["id", "name", "key"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "key": { "type": "string" },
+          "created_at": { "type": "string" }
+        }
+      },
+      "OkResponse": {
+        "type": "object",
+        "required": ["ok"],
+        "properties": {
+          "ok": { "type": "boolean" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}
