@@ -1,0 +1,31 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+
+# Build & packaging outputs
+dist/
+build/
+release/
+out/
+.forgex-build/
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+.tmp*
+
+# User-created local projects & per-project runtime state
+projects/
+.forgex/
+
+# Secrets & local runtime state
+.env
+.env.*
+forgex-vault.*
+forgex-state.json
+
+# External cloned sub-repositories (each carries its own .git history)
+integrations/
+third_party/
