@@ -10,3 +10,30 @@
 [submodule "integrations/OpenHands-Automation"]
 	path = integrations/OpenHands-Automation
 	url = https://github.com/OpenHands/automation.git
+[submodule "integrations/integrations/software-agent-sdk"]
+	path = integrations/integrations/software-agent-sdk
+	url = https://github.com/OpenHands/software-agent-sdk.git
+[submodule "integrations/openhands-agent-sdk"]
+	path = integrations/openhands-agent-sdk
+	url = https://github.com/OpenHands/software-agent-sdk.git
+[submodule "integrations/OpenHands-SDK"]
+	path = integrations/OpenHands-SDK
+	url = https://github.com/OpenHands/software-agent-sdk.git
+[submodule "integrations/OpenHands-CLI"]
+	path = integrations/OpenHands-CLI
+	url = https://github.com/OpenHands/OpenHands-CLI.git
+[submodule "integrations/OpenHands-ACI"]
+	path = integrations/OpenHands-ACI
+	url = https://github.com/OpenHands/openhands-aci.git
+[submodule "integrations/openhands-extensions"]
+	path = integrations/openhands-extensions
+	url = https://github.com/OpenHands/extensions.git
+[submodule "integrations/OpenHands-Benchmarks"]
+	path = integrations/OpenHands-Benchmarks
+	url = https://github.com/OpenHands/benchmarks.git
+[submodule "integrations/OpenHands-Sandbox-Server"]
+	path = integrations/OpenHands-Sandbox-Server
+	url = https://github.com/OpenHands/sandbox-server.git
+[submodule "third_party/liquid_glass_widgets"]
+	path = third_party/liquid_glass_widgets
+	url = https://github.com/sdegenaar/liquid_glass_widgets.git
