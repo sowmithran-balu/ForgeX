@@ -1,0 +1,12 @@
+[submodule "integrations/integrations/OpenHands"]
+	path = integrations/integrations/OpenHands
+	url = https://github.com/OpenHands/OpenHands
+[submodule "integrations/OpenHands-Docs"]
+	path = integrations/OpenHands-Docs
+	url = https://github.com/OpenHands/docs.git
+[submodule "integrations/OpenHands-Cloud"]
+	path = integrations/OpenHands-Cloud
+	url = https://github.com/OpenHands/OpenHands-Cloud.git
+[submodule "integrations/OpenHands-Automation"]
+	path = integrations/OpenHands-Automation
+	url = https://github.com/OpenHands/automation.git
